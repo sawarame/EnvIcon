@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useConfirm } from 'primevue/useconfirm';
 import { HostnamePattern } from '../../types';
 import { t } from '../i18n';
+import { truncatePatternForDisplay } from '../utils';
 
 import Checkbox from 'primevue/checkbox';
 import InputText from 'primevue/inputtext';
@@ -21,6 +23,7 @@ const emit = defineEmits<{
   (e: 'update:modelValue', value: HostnamePattern[]): void;
 }>();
 
+const confirm = useConfirm();
 const draggingIndex = ref<number | null>(null);
 const dragOverIndex = ref<number | null>(null);
 
@@ -82,16 +85,59 @@ const updateEnabled = (index: number, enabled: boolean): void => {
 };
 
 /**
- * 最後の1行でなければ該当の入力行を削除する関数
+ * 指定されたインデックスの入力行を安全に削除して親へ通知する関数
  * @param index - 削除対象の行インデックス
  * @returns なし
  */
-const removeInput = (index: number): void => {
-  if (props.modelValue.length > 1) {
+const executeRemoveInput = (index: number): void => {
+  if (props.modelValue.length > 1 && index >= 0 && index < props.modelValue.length) {
     const newList = [...props.modelValue];
     newList.splice(index, 1);
     emit('update:modelValue', newList);
   }
+};
+
+/**
+ * 入力行の削除ボタン押下時の処理を行う関数
+ * 値が入力されている行は確認ダイアログでOKが選択された場合のみ削除し、空欄の行は即座に削除する
+ * @param index - 削除対象の行インデックス
+ * @returns なし
+ */
+const removeInput = (index: number): void => {
+  if (props.modelValue.length <= 1) {
+    return;
+  }
+
+  const targetPattern = props.modelValue[index];
+  if (!targetPattern) {
+    return;
+  }
+
+  const trimmedValue = targetPattern.value.trim();
+  // 空欄（空白のみを含む）の行は誤操作の影響がないため確認なしで即座に削除する
+  if (trimmedValue === '') {
+    executeRemoveInput(index);
+    return;
+  }
+
+  const displayPattern = truncatePatternForDisplay(trimmedValue);
+  confirm.require({
+    message: t('deletePatternConfirmMessage', { pattern: displayPattern }),
+    header: t('deletePatternConfirmTitle'),
+    icon: 'pi pi-exclamation-triangle',
+    rejectProps: {
+      label: t('confirmNo'),
+      severity: 'secondary',
+      outlined: true,
+    },
+    acceptProps: {
+      label: t('confirmOk'),
+      severity: 'danger',
+    },
+    accept: () => {
+      executeRemoveInput(index);
+    },
+  });
 };
 
 /**
@@ -260,6 +306,8 @@ const onDragEnd = (): void => {
             variant="text"
             @click="removeInput(Number(index))"
             :disabled="modelValue.length <= 1"
+            :title="t('remove')"
+            :aria-label="t('remove')"
             class="remove-item-btn"
           />
         </div>
