@@ -345,3 +345,10 @@ body:has(.introjs-overlay) .hostname-input-field:focus {
   line-height: 1.2;
 }
 
+/* 確認ダイアログ内の長いURL・正規表現文字列の横はみ出し防止 */
+.p-confirmdialog-message {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
