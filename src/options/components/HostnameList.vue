@@ -85,36 +85,66 @@ const updateEnabled = (index: number, enabled: boolean): void => {
 };
 
 /**
- * 指定されたインデックスの入力行を安全に削除して親へ通知する関数
- * @param index - 削除対象の行インデックス
+ * 指定された行が初期状態の空行（値未入力・正規表現OFF・有効ON）かどうかを判定する関数
+ * @param pattern - 検査対象のパターン設定オブジェクト
+ * @returns 初期状態の空行である場合は true、それ以外は false
+ */
+const isDefaultEmptyPattern = (pattern: HostnamePattern): boolean => {
+  return (
+    pattern.value === '' &&
+    !pattern.isRegex &&
+    pattern.enabled !== false
+  );
+};
+
+/**
+ * 指定された行の削除ボタンを無効化すべきかどうかを判定する関数
+ * 最後の1行かつ初期状態の空行である場合のみ無効とする
+ * @param pattern - 検査対象のパターン設定オブジェクト
+ * @returns 削除ボタンを無効化する場合は true、それ以外は false
+ */
+const isRemoveDisabled = (pattern: HostnamePattern): boolean => {
+  return props.modelValue.length <= 1 && isDefaultEmptyPattern(pattern);
+};
+
+/**
+ * 指定されたインデックスの入力行を安全に削除（最後の1行の場合は初期状態の空行へリセット）して親へ通知する関数
+ * @param index - 削除またはリセット対象の行インデックス
  * @returns なし
  */
 const executeRemoveInput = (index: number): void => {
-  if (props.modelValue.length > 1 && index >= 0 && index < props.modelValue.length) {
-    const newList = [...props.modelValue];
-    newList.splice(index, 1);
-    emit('update:modelValue', newList);
+  if (index < 0 || index >= props.modelValue.length) {
+    return;
   }
+
+  // 最後の1行のみの場合は行数を維持しつつ初期状態の空行へリセットする
+  if (props.modelValue.length === 1) {
+    const targetPattern = props.modelValue[0];
+    if (targetPattern && !isDefaultEmptyPattern(targetPattern)) {
+      emit('update:modelValue', [{ value: '', isRegex: false, enabled: true }]);
+    }
+    return;
+  }
+
+  const newList = [...props.modelValue];
+  newList.splice(index, 1);
+  emit('update:modelValue', newList);
 };
 
 /**
  * 入力行の削除ボタン押下時の処理を行う関数
- * 値が入力されている行は確認ダイアログでOKが選択された場合のみ削除し、空欄の行は即座に削除する
+ * 値が入力されている行は確認ダイアログでOKが選択された場合のみ削除（最後の1行は空行へリセット）し、空欄の行は即座に処理する
  * @param index - 削除対象の行インデックス
  * @returns なし
  */
 const removeInput = (index: number): void => {
-  if (props.modelValue.length <= 1) {
-    return;
-  }
-
   const targetPattern = props.modelValue[index];
-  if (!targetPattern) {
+  if (!targetPattern || isRemoveDisabled(targetPattern)) {
     return;
   }
 
   const trimmedValue = targetPattern.value.trim();
-  // 空欄（空白のみを含む）の行は誤操作の影響がないため確認なしで即座に削除する
+  // 空欄（空白のみを含む）の行は誤操作の影響がないため確認なしで即座に削除またはリセットする
   if (trimmedValue === '') {
     executeRemoveInput(index);
     return;
@@ -305,7 +335,7 @@ const onDragEnd = (): void => {
             severity="danger"
             variant="text"
             @click="removeInput(Number(index))"
-            :disabled="modelValue.length <= 1"
+            :disabled="isRemoveDisabled(pattern)"
             :title="t('remove')"
             :aria-label="t('remove')"
             class="remove-item-btn"

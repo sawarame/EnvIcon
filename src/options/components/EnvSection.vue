@@ -233,10 +233,19 @@ const safeBadgeOutlineColor = computed<string>(() => {
 });
 
 /**
+ * 入力値が存在するURLパターン（空行・空白のみの行を除く）の件数を返す算出プロパティ
+ */
+const configuredRulesCount = computed<number>(() => {
+  return (props.envConfig.hostnames ?? []).filter(
+    (pattern: HostnamePattern) => pattern.value.trim() !== ''
+  ).length;
+});
+
+/**
  * 登録されているURLパターン件数の表示ラベルを返す算出プロパティ
  */
 const rulesCountText = computed<string>(() => {
-  const count = props.envConfig.hostnames?.length || 0;
+  const count = configuredRulesCount.value;
   const key = count === 1 ? 'rulesCountSingular' : 'rulesCountPlural';
   return t(key, { count });
 });
@@ -319,7 +328,7 @@ const rulesCountText = computed<string>(() => {
               <div class="tab-item-content">
                 <i class="pi pi-link"></i>
                 <span>{{ t('tabUrlPatterns') }}</span>
-                <span class="tab-count-badge">{{ envConfig.hostnames?.length || 0 }}</span>
+                <span class="tab-count-badge">{{ configuredRulesCount }}</span>
               </div>
             </Tab>
             <!-- タブ 2: デザイン・表示設定 -->
