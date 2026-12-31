@@ -120,6 +120,11 @@ const enMessages = {
   urlPatternsHint: "You can specify port numbers (:3000) and paths (/stg) in addition to hostnames.",
   rulesCountSingular: "{count} rule",
   rulesCountPlural: "{count} rules",
+  previewTitle: "Live Preview",
+  previewFaviconLabel: "Browser Tab (Favicon)",
+  previewPageBadgeLabel: "Page Badge",
+  previewDisabledBadge: "OFF",
+  previewSampleTabTitle: "My App — Dashboard",
 } as const;
 
 /** 対応する表示言語の型定義 */
@@ -276,6 +281,11 @@ export const i18nConfig: Record<Language, Record<TranslationKey, string>> = {
     urlPatternsHint: "ホスト名に加え、ポート番号（:3000）やパス（/stg）も指定可能です。",
     rulesCountSingular: "{count} 件のルール",
     rulesCountPlural: "{count} 件のルール",
+    previewTitle: "リアルタイムプレビュー",
+    previewFaviconLabel: "ブラウザタブ（Favicon）",
+    previewPageBadgeLabel: "ページ内バッジ",
+    previewDisabledBadge: "OFF",
+    previewSampleTabTitle: "サンプルアプリ — 管理画面",
   },
   "zh-CN": {
     enableFavicon: "启用网站图标（Favicon）替换",
@@ -394,6 +404,11 @@ export const i18nConfig: Record<Language, Record<TranslationKey, string>> = {
     urlPatternsHint: "除主机名外，还可指定端口号（:3000）和路径（/stg）。",
     rulesCountSingular: "{count} 条规则",
     rulesCountPlural: "{count} 条规则",
+    previewTitle: "实时预览",
+    previewFaviconLabel: "浏览器标签页（Favicon）",
+    previewPageBadgeLabel: "页面内徽章",
+    previewDisabledBadge: "已关闭",
+    previewSampleTabTitle: "示例应用 — 控制台",
   },
   "zh-TW": {
     enableFavicon: "啟用網站圖示（Favicon）替換",
@@ -512,6 +527,11 @@ export const i18nConfig: Record<Language, Record<TranslationKey, string>> = {
     urlPatternsHint: "除了主機名稱外，亦可指定連接埠號（:3000）與路徑（/stg）。",
     rulesCountSingular: "{count} 條規則",
     rulesCountPlural: "{count} 條規則",
+    previewTitle: "即時預覽",
+    previewFaviconLabel: "瀏覽器分頁（Favicon）",
+    previewPageBadgeLabel: "頁面內徽章",
+    previewDisabledBadge: "已關閉",
+    previewSampleTabTitle: "範例應用 — 控制台",
   },
   ko: {
     enableFavicon: "파비콘(Favicon) 교체 사용",
@@ -630,6 +650,11 @@ export const i18nConfig: Record<Language, Record<TranslationKey, string>> = {
     urlPatternsHint: "호스트명 외에도 포트 번호(:3000)와 경로(/stg)를 지정할 수 있습니다.",
     rulesCountSingular: "규칙 {count}개",
     rulesCountPlural: "규칙 {count}개",
+    previewTitle: "실시간 미리보기",
+    previewFaviconLabel: "브라우저 탭 (Favicon)",
+    previewPageBadgeLabel: "페이지 배지",
+    previewDisabledBadge: "꺼짐",
+    previewSampleTabTitle: "샘플 앱 — 대시보드",
   },
 };
 

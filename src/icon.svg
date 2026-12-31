@@ -1,16 +1,58 @@
 <svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- 背景（ダークな角丸正方形） -->
-  <rect width="128" height="128" rx="28" fill="#1A1C2C"/>
+  <defs>
+    <!-- ベース背景のダークスレートグラデーション -->
+    <linearGradient id="bgGrad" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#090D16" />
+    </linearGradient>
+    <!-- 上部からの微細なハイライト光沢 -->
+    <radialGradient id="topGlow" cx="50%" cy="0%" r="85%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <!-- 内枠ボーダー用グラデーション -->
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="0" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+    </linearGradient>
+    <!-- Eの縦軸ライン（半透明ホワイトグラデーション） -->
+    <linearGradient id="spineGrad" x1="34" y1="34" x2="34" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.28" />
+    </linearGradient>
+    <!-- PROD ライン（モダンレッド） -->
+    <linearGradient id="prodGrad" x1="34" y1="34" x2="94" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB7185" />
+      <stop offset="100%" stop-color="#EF4444" />
+    </linearGradient>
+    <!-- STG ライン（モダンブルー） -->
+    <linearGradient id="stgGrad" x1="34" y1="60" x2="84" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <!-- DEV ライン（モダンエメラルド） -->
+    <linearGradient id="devGrad" x1="34" y1="86" x2="94" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ADE80" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
 
-  <!-- PROD (上部のライン: 赤/ピンク) -->
-  <path d="M35 40H93" stroke="#FF4D4D" stroke-width="12" stroke-linecap="round"/>
-  
-  <!-- STG (中央のライン: 青) -->
-  <path d="M35 64H87" stroke="#5562f8" stroke-width="12" stroke-linecap="round"/>
+  <!-- 角丸ダークスレート背景 -->
+  <rect width="128" height="128" rx="28" fill="url(#bgGrad)" />
+  <rect width="128" height="128" rx="28" fill="url(#topGlow)" />
+  <!-- 内側の繊細なハイライト枠 -->
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="url(#borderGrad)" stroke-width="2" />
 
-  <!-- DEV (下部のライン: 緑) -->
-  <path d="M35 88H93" stroke="#6BCB77" stroke-width="12" stroke-linecap="round"/>
+  <!-- Eの背骨（縦ライン） -->
+  <path d="M34 34V86" stroke="url(#spineGrad)" stroke-width="13" stroke-linecap="round" />
 
-  <!-- 縦棒（Eの背骨部分を薄いグラデーション的に） -->
-  <path d="M35 40V88" stroke="white" stroke-opacity="0.4" stroke-width="12" stroke-linecap="round"/>
+  <!-- PROD (上段: 赤) -->
+  <path d="M34 34H94" stroke="url(#prodGrad)" stroke-width="13" stroke-linecap="round" />
+
+  <!-- STG (中段: 青) -->
+  <path d="M34 60H84" stroke="url(#stgGrad)" stroke-width="13" stroke-linecap="round" />
+
+  <!-- DEV (下段: 緑) -->
+  <path d="M34 86H94" stroke="url(#devGrad)" stroke-width="13" stroke-linecap="round" />
 </svg>

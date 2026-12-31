@@ -369,8 +369,8 @@ const onDragEnd = (): void => {
 .hostname-section-header {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
-  margin-bottom: 1rem;
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
   width: 100%;
   box-sizing: border-box;
 }
@@ -378,8 +378,8 @@ const onDragEnd = (): void => {
 .hostname-header-title {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
+  gap: 0.45rem;
+  font-size: 0.72rem;
   font-weight: 800;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -390,20 +390,20 @@ const onDragEnd = (): void => {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
   background-color: var(--item-bg);
   border: 1px solid var(--border-color);
-  padding: 0.625rem 0.875rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 8px;
-  line-height: 1.4;
+  line-height: 1.45;
   width: 100%;
   box-sizing: border-box;
 }
 
 .hostname-header-hint i {
-  color: var(--p-primary-color);
-  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
   flex-shrink: 0;
 }
 
@@ -426,7 +426,7 @@ const onDragEnd = (): void => {
 
 /* 入力行を包むラッパー要素 */
 .hostname-row-wrapper {
-  transition: background-color 0.2s;
+  transition: background-color 0.15s ease;
   border-bottom: 1px solid var(--border-color);
   margin: 0 !important;
   padding: 0 !important;
@@ -438,108 +438,144 @@ const onDragEnd = (): void => {
   border-bottom: none;
 }
 
+.hostname-row-wrapper:hover {
+  background-color: var(--item-bg-hover);
+}
+
 .hostname-row-wrapper.drag-over {
-  background-color: color-mix(in srgb, var(--p-primary-color), transparent 95%);
-  border-top: 2px solid var(--p-primary-color);
+  background-color: var(--item-bg-hover);
+  box-shadow: inset 0 2px 0 var(--p-primary-color);
 }
 
 .row-disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   background-color: var(--item-bg);
 }
 
-/* カスタム入力グループのレイアウト */
+/* カスタム入力グループのレイアウト（硬い格子線を排したモダンな横並び構造） */
 .hostname-custom-input-group {
   display: flex;
-  align-items: stretch;
-  height: 2.75rem;
-  background: var(--card-bg);
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.35rem 0.5rem;
+  background: transparent;
   width: 100%;
   box-sizing: border-box;
 }
 
-/* 各要素間の境界線を統一する共通スタイル */
-.drag-handle-box,
-.enabled-addon-box,
-.regex-addon-box,
-.hostname-input-field,
-.remove-item-btn {
-  border: none !important;
-  border-left: 1px solid var(--border-color) !important;
-  border-radius: 0 !important;
-  margin: 0 !important;
-  box-shadow: none !important;
-  box-sizing: border-box;
-}
-
-/* 先頭要素の左境界線を非表示にして外枠と密着させる */
-.hostname-custom-input-group > :first-child {
-  border-left: none !important;
-}
-
 /* 1. ドラッグ操作用のハンドルエリア */
 .drag-handle-box {
-  width: 3rem;
-  background-color: var(--item-bg);
+  width: 1.75rem;
+  height: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--text-muted);
+  border-radius: 6px;
   cursor: grab;
   flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
-.drag-handle-box:active { cursor: grabbing; }
+
+.drag-handle-box:hover {
+  color: var(--text-primary);
+  background-color: var(--item-bg);
+}
+
+.drag-handle-box:active {
+  cursor: grabbing;
+}
 
 /* 2. 有効/無効トグルエリア */
 .enabled-addon-box {
-  background-color: var(--item-bg);
   display: flex;
   align-items: center;
-  padding: 0 0.75rem;
+  padding: 0 0.125rem;
   flex-shrink: 0;
 }
 
 /* 3. 正規表現チェックボックスエリア */
 .regex-addon-box {
-  background-color: var(--item-bg);
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0 1rem;
+  gap: 0.4rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 7px;
+  background-color: var(--item-bg);
+  border: 1px solid var(--border-color);
   flex-shrink: 0;
 }
 
-/* 4. テキスト入力フィールド */
+.regex-addon-box label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* 4. テキスト入力フィールド（等幅フォントでURL・正規表現の視認性を確保） */
 .hostname-input-field {
   flex: 1 1 0;
   min-width: 0;
-  padding: 0 1rem !important;
-  height: 100% !important;
-  font-size: 0.875rem;
+  height: 2.25rem !important;
+  padding: 0 0.75rem !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.825rem !important;
+  border-radius: 8px !important;
+  border: 1px solid transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
+
+.hostname-input-field:hover:not(:disabled):not(:focus) {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+}
+
 .hostname-input-field:focus {
   z-index: 2;
-  background-color: transparent;
-  box-shadow: inset 0 0 0 1px var(--p-primary-color) !important;
+  background-color: var(--card-bg) !important;
+  border-color: var(--p-primary-color) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--p-primary-color), transparent 85%) !important;
+}
+
+.hostname-input-field.p-invalid {
+  border-color: #ef4444 !important;
+  background-color: var(--card-bg) !important;
 }
 
 /* URLチェッカー採用行のハイライト表示 */
 .match-success {
   background-color: var(--success-bg) !important;
+  border-color: var(--success-border) !important;
   color: var(--success-text) !important;
   font-weight: 600;
 }
 
 /* 5. 削除ボタン */
 .remove-item-btn {
-  width: 3rem;
+  width: 2.125rem !important;
+  height: 2.125rem !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.3;
-  transition: opacity 0.2s, background 0.2s;
+  opacity: 0.35;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
 }
+
+.hostname-row-wrapper:hover .remove-item-btn:not(:disabled) {
+  opacity: 0.75;
+}
+
 .remove-item-btn:hover:not(:disabled) {
-  opacity: 1;
+  opacity: 1 !important;
   background-color: var(--danger-bg-hover) !important;
 }
 
@@ -552,18 +588,18 @@ const onDragEnd = (): void => {
 .add-hostname-modern-btn {
   width: 100% !important;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.8125rem;
-  letter-spacing: 0.05em;
-  padding: 1rem !important;
+  letter-spacing: 0.01em;
+  padding: 0.75rem 1rem !important;
   color: var(--text-secondary) !important;
   border-radius: 0 !important;
-  transition: all 0.2s;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .add-hostname-modern-btn:hover {
-  background-color: var(--card-bg) !important;
-  color: var(--p-primary-color) !important;
+  background-color: var(--item-bg-hover) !important;
+  color: var(--text-primary) !important;
 }
 
 :deep(.p-checkbox-box) {
@@ -571,6 +607,6 @@ const onDragEnd = (): void => {
 }
 
 :deep(.p-toggleswitch) {
-  transform: scale(0.8);
+  transform: scale(0.82);
 }
 </style>

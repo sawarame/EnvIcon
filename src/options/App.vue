@@ -655,27 +655,29 @@ const executeSave = async (isManual: boolean = false): Promise<boolean> => {
         <AccordionPanel value="0">
           <AccordionHeader>
             <div class="flex items-center gap-3">
-              <i class="pi pi-search"></i>
-              <span>{{ t("urlCheckerTitle") }}</span>
+              <span class="checker-header-icon" aria-hidden="true">
+                <i class="pi pi-search"></i>
+              </span>
+              <span class="checker-header-title">{{ t("urlCheckerTitle") }}</span>
             </div>
           </AccordionHeader>
           <AccordionContent>
             <div class="p-2">
-              <p>
+              <p class="checker-description">
                 {{ t("urlCheckerDescription") }}
               </p>
               <div class="checker-input-area">
                 <InputText 
                   v-model="checkerUrl" 
                   :placeholder="t('urlCheckerPlaceholder')"
-                  class="w-full"
+                  class="w-full checker-input"
                 />
               </div>
               <div class="checker-result flex items-center mt-4" style="min-height: 1.5rem;">
-                <div v-if="checkerResult" class="flex items-center gap-3 animate-fade-in">
+                <div v-if="checkerResult" class="flex items-center gap-2 animate-fade-in">
                   <template v-if="checkerResult.match">
-                    <i class="pi pi-check-circle"></i>
-                    <span>
+                    <i class="pi pi-check-circle checker-match-icon"></i>
+                    <span class="checker-result-label">
                       {{ t("urlCheckerMatched") }} 
                     </span>
                     <span 
@@ -686,8 +688,8 @@ const executeSave = async (isManual: boolean = false): Promise<boolean> => {
                     </span> 
                   </template>
                   <template v-else>
-                    <i class="pi pi-times-circle"></i>
-                    <span>
+                    <i class="pi pi-times-circle checker-nomatch-icon"></i>
+                    <span class="checker-result-label">
                       {{ t("urlCheckerNotMatched") }}
                     </span>
                   </template>
@@ -722,7 +724,6 @@ const executeSave = async (isManual: boolean = false): Promise<boolean> => {
           icon="pi pi-plus"
           @click="addEnvironment"
           severity="primary"
-          size="large"
           class="add-btn"
         />
         <SaveStatusIndicator
