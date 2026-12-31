@@ -47,7 +47,6 @@ const emit = defineEmits<{
   (e: 'update:envConfig', value: EnvironmentConfig): void;
   (e: 'update:activeTab', value: EnvSectionTab): void;
   (e: 'delete', id: string): void;
-  (e: 'undo'): void;
 }>();
 
 const nameInput = ref<FocusableInputRef | null>(null);
@@ -124,14 +123,6 @@ const onPositionChange = (position: PageBadgePosition): void => {
  */
 const deleteSection = (): void => {
   emit('delete', props.envConfig.id);
-};
-
-/**
- * この環境セクションの編集取り消しイベントを発火する関数
- * @returns なし
- */
-const undoChanges = (): void => {
-  emit('undo');
 };
 
 /**
@@ -307,18 +298,8 @@ const rulesCountText = computed<string>(() => {
           </span>
         </div>
         
-        <div class="flex items-center gap-1">
+        <div v-if="envConfig.isDeletable" class="flex items-center gap-1">
           <Button 
-            icon="pi pi-undo" 
-            text 
-            rounded
-            severity="secondary"
-            size="small"
-            @click="undoChanges"
-            :title="t('undoChanges')"
-          />
-          <Button 
-            v-if="envConfig.isDeletable" 
             icon="pi pi-trash" 
             severity="danger" 
             text 
