@@ -4,43 +4,43 @@
   --popup-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
 
-  --popup-bg: #f6f7fb;
+  --popup-bg: #f5f6f8;
   --popup-card-bg: #ffffff;
-  --popup-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.03),
-    0 4px 14px rgba(15, 23, 42, 0.035);
-  --popup-item-bg: #f8f9fc;
-  --popup-item-hover: #f1f4f9;
-  --popup-border: rgba(15, 23, 42, 0.09);
-  --popup-border-strong: rgba(15, 23, 42, 0.16);
-  --popup-text: #1e293b;
-  --popup-text-sub: #64748b;
-  --popup-text-muted: #94a3b8;
+  --popup-card-shadow: 0 1px 2px rgba(24, 24, 27, 0.03),
+    0 4px 14px rgba(24, 24, 27, 0.035);
+  --popup-item-bg: #f7f8fa;
+  --popup-item-hover: #eff0f3;
+  --popup-border: rgba(24, 24, 27, 0.09);
+  --popup-border-strong: rgba(24, 24, 27, 0.16);
+  --popup-text: #27272a;
+  --popup-text-sub: #52525b;
+  --popup-text-muted: #71717a;
   --popup-banner-bg: #fffbeb;
   --popup-banner-text: #92400e;
   --popup-banner-border: #fcd34d;
-  --popup-active-bg: rgba(99, 102, 241, 0.08);
-  --popup-active-border: #6366f1;
-  --popup-active-check: #4f46e5;
+  --popup-active-bg: rgba(82, 82, 91, 0.08);
+  --popup-active-border: #71717a;
+  --popup-active-check: #52525b;
 }
 
 :root.my-app-dark {
-  --popup-bg: #11141c;
-  --popup-card-bg: #191e2a;
+  --popup-bg: #121316;
+  --popup-card-bg: #1b1d22;
   --popup-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.32),
     0 6px 18px rgba(0, 0, 0, 0.22);
-  --popup-item-bg: #141824;
-  --popup-item-hover: #222838;
+  --popup-item-bg: #16181d;
+  --popup-item-hover: #252830;
   --popup-border: rgba(255, 255, 255, 0.08);
   --popup-border-strong: rgba(255, 255, 255, 0.15);
-  --popup-text: #f1f5f9;
-  --popup-text-sub: #94a3b8;
-  --popup-text-muted: #64748b;
+  --popup-text: #f4f4f5;
+  --popup-text-sub: #a1a1aa;
+  --popup-text-muted: #71717a;
   --popup-banner-bg: rgba(120, 53, 15, 0.26);
   --popup-banner-text: #fcd34d;
   --popup-banner-border: rgba(245, 158, 11, 0.34);
-  --popup-active-bg: rgba(129, 140, 248, 0.14);
-  --popup-active-border: #818cf8;
-  --popup-active-check: #818cf8;
+  --popup-active-bg: rgba(161, 161, 170, 0.14);
+  --popup-active-border: #a1a1aa;
+  --popup-active-check: #d4d4d8;
 }
 
 body {
