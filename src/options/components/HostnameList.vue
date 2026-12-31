@@ -402,7 +402,7 @@ const onDragEnd = (): void => {
 }
 
 .hostname-header-hint i {
-  color: var(--text-muted);
+  color: var(--accent-color);
   font-size: 0.84rem;
   flex-shrink: 0;
 }
@@ -539,8 +539,8 @@ const onDragEnd = (): void => {
 .hostname-input-field:focus {
   z-index: 2;
   background-color: var(--card-bg) !important;
-  border-color: var(--p-primary-color) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--p-primary-color), transparent 85%) !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
 }
 
 .hostname-input-field.p-invalid {
@@ -599,7 +599,7 @@ const onDragEnd = (): void => {
 
 .add-hostname-modern-btn:hover {
   background-color: var(--item-bg-hover) !important;
-  color: var(--text-primary) !important;
+  color: var(--accent-color) !important;
 }
 
 :deep(.p-checkbox-box) {

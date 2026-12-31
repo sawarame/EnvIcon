@@ -1,6 +1,6 @@
 /*
   グローバルスタイル
-  モノクロ／スレート基調（Noir）のモダン開発者ツール調デザインシステムを定義します。
+  やわらかいモダン・クリーン調（Soft Indigo × Slate）のデザインシステムを定義します。
 */
 @import 'intro.js/introjs.css';
 
@@ -8,45 +8,49 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
-  --app-bg: #f8fafc;
+  --app-bg: #f6f7fb;
   --card-bg: #ffffff;
-  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
-  --card-shadow-hover: 0 2px 6px rgba(15, 23, 42, 0.06), 0 8px 20px rgba(15, 23, 42, 0.04);
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-color: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --item-bg: #f8fafc;
-  --item-bg-hover: #f1f5f9;
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 20px rgba(15, 23, 42, 0.035);
+  --card-shadow-hover: 0 2px 6px rgba(15, 23, 42, 0.05), 0 10px 26px rgba(15, 23, 42, 0.05);
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border-color: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --item-bg: #f8f9fc;
+  --item-bg-hover: #f1f4f9;
+  --accent-color: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.09);
   --success-bg: #ecfdf5;
   --success-border: #a7f3d0;
   --success-text: #065f46;
   --danger-bg-hover: #fef2f2;
-  --footer-bg: rgba(248, 250, 252, 0.86);
-  --footer-border: rgba(15, 23, 42, 0.08);
+  --footer-bg: rgba(246, 247, 251, 0.84);
+  --footer-border: rgba(15, 23, 42, 0.07);
 
   --header-height: 72px;
   --footer-height: 76px;
 }
 
 :root.my-app-dark {
-  --app-bg: #090d16;
-  --card-bg: #111827;
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
-  --card-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.45), 0 12px 28px rgba(0, 0, 0, 0.36);
-  --text-primary: #f8fafc;
+  --app-bg: #11141c;
+  --card-bg: #191e2a;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.22);
+  --card-shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.36), 0 12px 28px rgba(0, 0, 0, 0.28);
+  --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
-  --border-color: #1e293b;
-  --border-strong: #334155;
-  --item-bg: #0b1120;
-  --item-bg-hover: #1e293b;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --item-bg: #141824;
+  --item-bg-hover: #222838;
+  --accent-color: #818cf8;
+  --accent-soft: rgba(129, 140, 248, 0.14);
   --success-bg: rgba(16, 185, 129, 0.14);
-  --success-border: rgba(52, 211, 153, 0.35);
+  --success-border: rgba(52, 211, 153, 0.32);
   --success-text: #34d399;
   --danger-bg-hover: rgba(239, 68, 68, 0.16);
-  --footer-bg: rgba(9, 13, 22, 0.84);
+  --footer-bg: rgba(17, 20, 28, 0.84);
   --footer-border: rgba(255, 255, 255, 0.08);
 }
 
@@ -89,7 +93,7 @@ body {
 
 /* メインコンテンツ（フッターの高さ分だけ下の余白を取る） */
 .main-content {
-  padding-top: 1.75rem;
+  padding-top: 2rem;
   padding-bottom: calc(var(--footer-height) + 3rem);
   flex: 1;
 }
@@ -113,19 +117,19 @@ body {
 .logo-img {
   width: 38px;
   height: 38px;
-  border-radius: 9px;
-  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.14));
+  border-radius: 10px;
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.12));
 }
 
 :root.my-app-dark .logo-img {
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
 }
 
 .logo-text {
   font-size: 1.5rem;
   font-weight: 800;
   color: var(--text-primary);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 
 .header-actions {
@@ -183,16 +187,16 @@ body {
   left: 0;
   right: 0;
   background-color: var(--footer-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--footer-border);
   padding: 0.875rem 0;
   z-index: 1000;
-  box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.03);
 }
 
 :root.my-app-dark .sticky-footer {
-  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28);
 }
 
 .footer-content {
@@ -206,20 +210,20 @@ body {
   font-weight: 600;
   font-size: 0.875rem;
   letter-spacing: -0.01em;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.22);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .add-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.16), 0 6px 16px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
 }
 
 .save-status-container {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 0.95rem;
   border-radius: 9999px;
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -244,10 +248,10 @@ body {
 
 /* Intro.js ツアー表示のカスタマイズ */
 .introjs-tooltip {
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 12px;
   border: 1px solid var(--border-color);
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
 }
 .introjs-button {
   border-radius: 8px;
@@ -259,7 +263,7 @@ body {
   background-color: var(--card-bg);
   color: var(--text-primary);
   border-color: var(--border-strong);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
 }
 :root.my-app-dark .introjs-arrow.top { border-bottom-color: var(--card-bg); }
 :root.my-app-dark .introjs-arrow.bottom { border-top-color: var(--card-bg); }
@@ -281,7 +285,7 @@ body {
   background: var(--text-muted);
 }
 :root.my-app-dark .introjs-bullets ul li a.active {
-  background: var(--p-primary-color);
+  background: var(--accent-color);
 }
 :root.my-app-dark .introjs-progress {
   background-color: var(--border-strong);
@@ -319,7 +323,7 @@ body:has(.introjs-overlay) .hostname-input-field:focus {
 */
 #url-checker-card {
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: var(--card-shadow);
   background-color: var(--card-bg);
@@ -354,13 +358,12 @@ body:has(.introjs-overlay) .hostname-input-field:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background-color: var(--item-bg);
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
-  font-size: 0.8125rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background-color: var(--accent-soft);
+  color: var(--accent-color);
+  font-size: 0.84rem;
 }
 
 .checker-description {
@@ -397,7 +400,7 @@ body:has(.introjs-overlay) .hostname-input-field:focus {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.875rem 1.25rem;
-  border-radius: 12px;
+  border-radius: 14px;
   background-color: #fffbeb;
   color: #92400e;
   border: 1px solid #fcd34d;
@@ -405,9 +408,9 @@ body:has(.introjs-overlay) .hostname-input-field:focus {
 }
 
 :root.my-app-dark .global-pause-alert {
-  background-color: rgba(120, 53, 15, 0.28);
+  background-color: rgba(120, 53, 15, 0.26);
   color: #fcd34d;
-  border-color: rgba(245, 158, 11, 0.35);
+  border-color: rgba(245, 158, 11, 0.34);
 }
 
 /*
@@ -417,20 +420,20 @@ body:has(.introjs-overlay) .hostname-input-field:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.18rem 0.55rem;
-  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
   font-size: 0.72rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   line-height: 1.25;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
 .env-header-rules-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.18rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 9999px;
   font-size: 0.72rem;
   font-weight: 600;

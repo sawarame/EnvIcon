@@ -430,7 +430,6 @@ onUnmounted(() => {
                 type="button"
                 class="env-select-btn"
                 :class="{ 'is-active': matchedEnv?.id === env.id }"
-                :style="{ '--env-accent': env.badgeColor || '#64748b' }"
                 @click="assignToEnvironment(env.id)"
               >
                 <span

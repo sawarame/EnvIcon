@@ -262,7 +262,6 @@ const rulesCountText = computed<string>(() => {
   <Card
     :id="'env-section-' + envConfig.id"
     class="env-card"
-    :style="{ '--env-accent': safeBadgeColor }"
   >
     <template #title>
       <div class="card-header-flex px-4 pt-4">
@@ -522,30 +521,16 @@ const rulesCountText = computed<string>(() => {
 </template>
 
 <style scoped>
-/* 環境ごとの設定カード（左端に環境カラーアクセントバーを配置） */
+/* 環境ごとの設定カード（左カラーラインなしの軽やかでクリーンなカード表現） */
 .env-card {
-  position: relative;
   width: 100%;
   box-sizing: border-box;
   margin-bottom: 1.75rem;
-  border-radius: 14px;
+  border-radius: 16px;
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   box-shadow: var(--card-shadow);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.env-card::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 14px;
-  bottom: 14px;
-  width: 4px;
-  border-radius: 0 4px 4px 0;
-  background-color: var(--env-accent, #64748b);
-  opacity: 0.9;
-  transition: background-color 0.2s ease;
 }
 
 .env-card:hover {
@@ -627,7 +612,7 @@ const rulesCountText = computed<string>(() => {
 }
 
 :deep(.p-tablist-active-bar) {
-  background-color: var(--p-primary-color) !important;
+  background-color: var(--accent-color) !important;
   height: 2px !important;
 }
 
@@ -645,8 +630,8 @@ const rulesCountText = computed<string>(() => {
 }
 
 :deep(.p-tab[aria-selected="true"]) {
-  color: var(--text-primary) !important;
-  border-bottom-color: var(--p-primary-color) !important;
+  color: var(--accent-color) !important;
+  border-bottom-color: var(--accent-color) !important;
 }
 
 :deep(.p-tabpanels) {
