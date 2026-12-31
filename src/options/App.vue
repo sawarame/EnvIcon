@@ -302,37 +302,6 @@ const onSettingsChange = (): void => {
   }, 500);
 };
 
-/**
- * 指定された環境の編集内容を直前の保存状態に戻す関数
- * @param envId - 対象の環境ID
- * @returns なし
- */
-const undoChanges = (envId: string): void => {
-  if (!initialSettingsStr) return;
-  try {
-    const initialData = JSON.parse(initialSettingsStr) as { envs: EnvironmentConfig[] };
-    const originalEnv = initialData.envs.find((e) => e.id === envId);
-    
-    if (originalEnv) {
-      const index = environments.value.findIndex(e => e.id === envId);
-      if (index !== -1) {
-        // 参照を切るためにディープコピー
-        environments.value[index] = JSON.parse(JSON.stringify(originalEnv)) as EnvironmentConfig;
-        // 最低1つのURLパターン入力行を確保
-        if (!environments.value[index].hostnames || environments.value[index].hostnames.length === 0) {
-          environments.value[index].hostnames = [{ value: '', isRegex: false, enabled: true }];
-        }
-        delete validationErrors.value[envId];
-        validationErrorItems.value = validationErrorItems.value.filter(
-          (item) => item.envId !== envId
-        );
-      }
-    }
-  } catch (err) {
-    console.error("編集内容の取り消しに失敗しました:", err);
-  }
-};
-
 watch(environments, onSettingsChange, { deep: true });
 
 /**
@@ -710,7 +679,6 @@ const executeSave = async (isManual: boolean = false): Promise<boolean> => {
           :matchedPatternIndex="checkerResult?.matchedEnvIndex === index ? checkerResult.matchedPatternIndex : null"
           :validationError="validationErrors[env.id]"
           @delete="deleteEnvironment"
-          @undo="undoChanges(env.id)"
         />
       </section>
     </div>
