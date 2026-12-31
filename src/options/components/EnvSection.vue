@@ -9,6 +9,7 @@ import {
 } from '../../types';
 import { t, TranslationKey } from '../i18n';
 import HostnameList from './HostnameList.vue';
+import BadgePreview from './BadgePreview.vue';
 
 import Card from 'primevue/card';
 import Tabs from 'primevue/tabs';
@@ -202,18 +203,24 @@ const getColorValue = (field: 'badgeColor' | 'badgeOutlineColor'): string => {
 const HEX_COLOR_REGEX = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
 /**
- * プレビュー表示用のバッジ文字列を返す算出プロパティ
+ * Favicon プレビュー用のバッジ文字列（入力の大文字小文字を保持・最大4文字）を返す算出プロパティ
  */
-const previewBadgeText = computed<string>(() => {
+const faviconPreviewText = computed<string>(() => {
   const raw = props.envConfig.badgeText?.trim();
   if (raw) {
-    return raw.substring(0, 4).toUpperCase();
+    return raw.substring(0, 4);
   }
-  // 空欄時のフォールバック文字列
   if (isDefaultEnv) {
-    return props.envConfig.id.toUpperCase();
+    return props.envConfig.id;
   }
-  return (props.envConfig.name?.trim().substring(0, 4) || 'ENV').toUpperCase();
+  return props.envConfig.name?.trim().substring(0, 4) || 'env';
+});
+
+/**
+ * プレビューおよびヘッダー表示用のバッジ文字列（大文字化・最大4文字）を返す算出プロパティ
+ */
+const previewBadgeText = computed<string>(() => {
+  return faviconPreviewText.value.toUpperCase();
 });
 
 /**
@@ -221,7 +228,7 @@ const previewBadgeText = computed<string>(() => {
  */
 const safeBadgeColor = computed<string>(() => {
   const color = props.envConfig.badgeColor?.trim();
-  return color && HEX_COLOR_REGEX.test(color) ? color : '#3b82f6';
+  return color && HEX_COLOR_REGEX.test(color) ? color : '#64748b';
 });
 
 /**
@@ -252,7 +259,10 @@ const rulesCountText = computed<string>(() => {
 </script>
 
 <template>
-  <Card :id="'env-section-' + envConfig.id" class="env-card">
+  <Card
+    :id="'env-section-' + envConfig.id"
+    class="env-card"
+  >
     <template #title>
       <div class="card-header-flex px-4 pt-4">
         <div class="header-title-area">
@@ -297,12 +307,13 @@ const rulesCountText = computed<string>(() => {
           </span>
         </div>
         
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1">
           <Button 
             icon="pi pi-undo" 
             text 
             rounded
             severity="secondary"
+            size="small"
             @click="undoChanges"
             :title="t('undoChanges')"
           />
@@ -312,6 +323,7 @@ const rulesCountText = computed<string>(() => {
             severity="danger" 
             text 
             rounded 
+            size="small"
             @click="deleteSection"
           />
         </div>
@@ -356,6 +368,18 @@ const rulesCountText = computed<string>(() => {
             <!-- パネル 2: デザイン・表示設定 -->
             <TabPanel value="appearance">
               <div class="appearance-tab-wrapper pt-3">
+                <!-- リアルタイムプレビュー -->
+                <BadgePreview
+                  :faviconBadgeText="faviconPreviewText"
+                  :pageBadgeText="previewBadgeText"
+                  :badgeColor="safeBadgeColor"
+                  :badgeOutlineColor="safeBadgeOutlineColor"
+                  :faviconEnabled="envConfig.faviconEnabled !== false"
+                  :pageBadgeEnabled="envConfig.pageBadgeEnabled !== false"
+                  :pageBadgePosition="envConfig.pageBadgePosition || 'bottom-right'"
+                  :pageBadgeFontSize="envConfig.pageBadgeFontSize || 24"
+                />
+
                 <div class="appearance-grid">
                   <!-- バッジ基本外観設定 -->
                   <div class="settings-group-box badge-settings-box">
@@ -369,7 +393,7 @@ const rulesCountText = computed<string>(() => {
                         <InputText
                           :modelValue="envConfig.badgeText"
                           maxlength="4"
-                          class="w-full"
+                          class="w-full hex-color-input"
                           @input="updateField('badgeText', ($event.target as HTMLInputElement).value)"
                         />
                       </div>
@@ -385,6 +409,7 @@ const rulesCountText = computed<string>(() => {
                           </InputGroupAddon>
                           <InputText
                             :modelValue="envConfig.badgeColor"
+                            class="hex-color-input"
                             :class="{ 'p-invalid': validationError?.invalidBadgeColor }"
                             @input="updateField('badgeColor', ($event.target as HTMLInputElement).value)"
                           />
@@ -402,6 +427,7 @@ const rulesCountText = computed<string>(() => {
                           </InputGroupAddon>
                           <InputText
                             :modelValue="envConfig.badgeOutlineColor"
+                            class="hex-color-input"
                             :class="{ 'p-invalid': validationError?.invalidBadgeOutlineColor }"
                             @input="updateField('badgeOutlineColor', ($event.target as HTMLInputElement).value)"
                           />
@@ -420,7 +446,7 @@ const rulesCountText = computed<string>(() => {
                       <!-- Faviconトグル -->
                       <div class="toggle-row-item">
                         <div class="toggle-info">
-                          <span class="text-sm font-bold">{{ t('enableFaviconPerEnv') }}</span>
+                          <span class="toggle-label">{{ t('enableFaviconPerEnv') }}</span>
                         </div>
                         <ToggleSwitch
                           :modelValue="envConfig.faviconEnabled !== false"
@@ -432,7 +458,7 @@ const rulesCountText = computed<string>(() => {
                       <div class="toggle-bundle-item">
                         <div class="toggle-row-item">
                           <div class="toggle-info">
-                            <span class="text-sm font-bold">{{ t('enablePageBadgePerEnv') }}</span>
+                            <span class="toggle-label">{{ t('enablePageBadgePerEnv') }}</span>
                           </div>
                           <ToggleSwitch
                             :modelValue="envConfig.pageBadgeEnabled !== false"
@@ -475,7 +501,7 @@ const rulesCountText = computed<string>(() => {
                       <!-- コンソールログトグル -->
                       <div class="toggle-row-item">
                         <div class="toggle-info">
-                          <span class="text-sm font-bold">{{ t('enableConsoleLogPerEnv') }}</span>
+                          <span class="toggle-label">{{ t('enableConsoleLogPerEnv') }}</span>
                         </div>
                         <ToggleSwitch
                           :modelValue="envConfig.consoleLogEnabled !== false"
@@ -495,25 +521,34 @@ const rulesCountText = computed<string>(() => {
 </template>
 
 <style scoped>
-/* 環境ごとの設定カードのスタイル（全幅を100%固定） */
+/* 環境ごとの設定カード（左カラーラインなしの軽やかでクリーンなカード表現） */
 .env-card {
   width: 100%;
   box-sizing: border-box;
-  margin-bottom: 2.5rem;
-  border-radius: 1rem;
+  margin-bottom: 1.75rem;
+  border-radius: 16px;
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.env-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
 }
 
 :deep(.p-card-body) {
   width: 100%;
   box-sizing: border-box;
+  padding: 0 !important;
+  gap: 0 !important;
 }
 
 :deep(.p-card-content) {
   width: 100%;
   box-sizing: border-box;
+  padding: 0 !important;
 }
 
 .content-wrapper {
@@ -535,27 +570,30 @@ const rulesCountText = computed<string>(() => {
 .header-title-area {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.625rem;
   flex-wrap: wrap;
 }
 
 .env-title-text {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: var(--text-primary);
+  letter-spacing: -0.015em;
 }
 
 .env-name-input-styled {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 700;
+  letter-spacing: -0.015em;
   border: none;
   background: transparent;
-  padding: 0.5rem;
-  border-radius: 6px;
-  transition: all 0.2s;
+  padding: 0.375rem 0.5rem;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
 }
 
-.env-name-input-styled:hover, .env-name-input-styled:focus {
+.env-name-input-styled:hover,
+.env-name-input-styled:focus {
   background: var(--item-bg-hover);
 }
 
@@ -570,15 +608,21 @@ const rulesCountText = computed<string>(() => {
   box-sizing: border-box;
   background: transparent !important;
   border-bottom: 1px solid var(--border-color) !important;
+  margin-top: 0.375rem;
+}
+
+:deep(.p-tablist-active-bar) {
+  background-color: var(--accent-color) !important;
+  height: 2px !important;
 }
 
 :deep(.p-tab) {
-  padding: 0.75rem 1.25rem !important;
+  padding: 0.65rem 1rem !important;
   background: transparent !important;
   border: none !important;
   border-bottom: 2px solid transparent !important;
   color: var(--text-secondary) !important;
-  transition: all 0.2s ease-in-out !important;
+  transition: color 0.15s ease, border-color 0.15s ease !important;
 }
 
 :deep(.p-tab:hover) {
@@ -586,8 +630,8 @@ const rulesCountText = computed<string>(() => {
 }
 
 :deep(.p-tab[aria-selected="true"]) {
-  color: var(--p-primary-color) !important;
-  border-bottom-color: var(--p-primary-color) !important;
+  color: var(--accent-color) !important;
+  border-bottom-color: var(--accent-color) !important;
 }
 
 :deep(.p-tabpanels) {
@@ -606,20 +650,20 @@ const rulesCountText = computed<string>(() => {
 .tab-item-content {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-weight: 700;
-  font-size: 0.875rem;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.84rem;
 }
 
 .tab-count-badge {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   background-color: var(--item-bg);
   color: var(--text-secondary);
   border: 1px solid var(--border-color);
-  padding: 0.1rem 0.5rem;
+  padding: 0.08rem 0.45rem;
   border-radius: 9999px;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .urls-tab-wrapper {
@@ -638,7 +682,7 @@ const rulesCountText = computed<string>(() => {
 .appearance-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
   align-items: start;
   width: 100%;
   box-sizing: border-box;
@@ -654,8 +698,8 @@ const rulesCountText = computed<string>(() => {
 .settings-group-box {
   background: var(--item-bg);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
-  padding: 1.25rem;
+  border-radius: 12px;
+  padding: 1.125rem;
   width: 100%;
   box-sizing: border-box;
   min-width: 0;
@@ -664,36 +708,41 @@ const rulesCountText = computed<string>(() => {
 .group-header {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
+  gap: 0.45rem;
+  font-size: 0.72rem;
   font-weight: 800;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .appearance-fields {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
+}
+
+.hex-color-input {
+  font-family: var(--font-mono) !important;
+  font-size: 0.84rem !important;
 }
 
 .features-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.625rem;
 }
 
 .toggle-row-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem;
+  padding: 0.825rem 0.95rem;
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  gap: 1rem;
+  border-radius: 10px;
+  gap: 0.875rem;
   width: 100%;
   box-sizing: border-box;
 }
@@ -701,8 +750,8 @@ const rulesCountText = computed<string>(() => {
 .toggle-bundle-item {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 0.75rem 1rem 1rem;
+  border-radius: 10px;
+  padding: 0.625rem 0.95rem 0.95rem;
   display: flex;
   flex-direction: column;
 }
@@ -710,7 +759,7 @@ const rulesCountText = computed<string>(() => {
 .toggle-bundle-item .toggle-row-item {
   background: transparent;
   border: none;
-  padding: 0.25rem 0;
+  padding: 0.2rem 0;
 }
 
 .bundle-sub-options {
@@ -726,6 +775,12 @@ const rulesCountText = computed<string>(() => {
   min-width: 0;
 }
 
+.toggle-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
 .field-item {
   width: 100%;
   box-sizing: border-box;
@@ -735,9 +790,9 @@ const rulesCountText = computed<string>(() => {
 .field-item label {
   display: block;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-secondary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.425rem;
 }
 
 /* 文字サイズ入力フィールドの水平レイアウト調整（枠はみ出し防止） */
@@ -753,6 +808,7 @@ const rulesCountText = computed<string>(() => {
   min-width: 0 !important;
   width: 100% !important;
   text-align: center !important;
+  font-family: var(--font-mono) !important;
   box-sizing: border-box !important;
 }
 
@@ -769,6 +825,6 @@ const rulesCountText = computed<string>(() => {
 .mt-3 { margin-top: 0.75rem; }
 .mt-4 { margin-top: 1rem; }
 .px-4 { padding-left: 1.5rem; padding-right: 1.5rem; }
-.pt-4 { padding-top: 1.5rem; }
-.pb-4 { padding-bottom: 1.5rem; }
+.pt-4 { padding-top: 1.25rem; }
+.pb-4 { padding-bottom: 1.35rem; }
 </style>

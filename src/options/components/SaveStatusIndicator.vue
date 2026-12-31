@@ -252,8 +252,8 @@ onUnmounted(() => {
 }
 
 :global(:root.my-app-dark) .save-status-error {
-  background-color: #451a03;
-  border-color: #78350f;
+  background-color: rgba(120, 53, 15, 0.28);
+  border-color: rgba(245, 158, 11, 0.35);
 }
 
 :global(:root.my-app-dark) .save-status-error:hover,
@@ -277,14 +277,15 @@ onUnmounted(() => {
   min-width: 280px;
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 0.875rem;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
   z-index: 1010;
   overflow: visible;
 }
 
 :global(:root.my-app-dark) .save-error-popover {
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  border-color: var(--border-strong);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
 }
 
 /* ピル要素と吹き出しの間の 10px の隙間を繋ぐ透明ホバーブリッジ */
